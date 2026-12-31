@@ -10,6 +10,14 @@ header nav { display: flex; justify-content: space-between; align-items: center;
 .tools { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; overflow-x: auto; }
 .tools button { width: auto; margin: 0; padding: 0.3rem 0.7rem; }
 
+/* Floating tool menu of the listing page. */
+#tool-menu { position: fixed; right: 2rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 10; display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
+#tool-menu button { width: auto; margin: 0; padding: 0.8rem 1.2rem; font-size: 1.15rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+#tool-menu select { width: 14rem; height: auto; max-height: 70dvh; font-size: 1.15rem; margin: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+#tool-menu select[hidden] { display: none; }
+#tool-menu option { padding: 0.7rem 0.8rem; }
+body:has(#tool-menu) > main { padding-bottom: 5rem; }
+
 #entries th, #entries td { padding: 0.25rem 0.5rem; }
 #entries th:nth-child(3) { width: 100%; }
 #entries td.icon { width: 3.5rem; text-align: center; font-size: 1.6rem; }

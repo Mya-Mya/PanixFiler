@@ -10,8 +10,8 @@ const selected = () => [
 
 function updateButtons() {
   const count = selected().length;
-  for (const button of document.querySelectorAll("button[data-needs]")) {
-    button.disabled = button.dataset.needs === "one" ? count !== 1 : count === 0;
+  for (const option of document.querySelectorAll("[data-needs]")) {
+    option.disabled = option.dataset.needs === "one" ? count !== 1 : count === 0;
   }
 }
 
@@ -39,7 +39,7 @@ function applyView(view) {
   viewButton.textContent = view === "grid" ? "☰ 一覧" : "▦ グリッド";
 }
 applyView(localStorage.getItem("panixfiler.view") === "grid" ? "grid" : "list");
-viewButton.addEventListener("click", () => {
+viewButton.addEventListener("run", () => {
   const view = document.body.dataset.view === "grid" ? "list" : "grid";
   localStorage.setItem("panixfiler.view", view);
   applyView(view);
@@ -103,7 +103,7 @@ function chooseFolder(title) {
 }
 
 for (const [id, label] of [["move", "移動"], ["copy", "コピー"]]) {
-  document.getElementById(id).addEventListener("click", async () => {
+  document.getElementById(id).addEventListener("run", async () => {
     const items = selected().map((box) => box.value);
     const dest = await chooseFolder(`${items.length} 件を${label}`);
     if (dest === null) return;
@@ -116,7 +116,7 @@ for (const [id, label] of [["move", "移動"], ["copy", "コピー"]]) {
   });
 }
 
-document.getElementById("rename").addEventListener("click", async () => {
+document.getElementById("rename").addEventListener("run", async () => {
   const [box] = selected();
   const name = prompt("新しい名前", box.dataset.name);
   if (!name || name === box.dataset.name) return;
@@ -128,7 +128,7 @@ document.getElementById("rename").addEventListener("click", async () => {
   }
 });
 
-document.getElementById("delete").addEventListener("click", async () => {
+document.getElementById("delete").addEventListener("run", async () => {
   const targets = selected();
   const confirmed = await ask(
     `${targets.length} 件をゴミ箱に移動しますか？`,
@@ -142,6 +142,52 @@ document.getElementById("delete").addEventListener("click", async () => {
   } catch (error) {
     await ask(error.message, [["閉じる", true]]);
   }
+});
+
+// Tool menu at the bottom of the screen. The chosen option receives a "run" event.
+const toolMenu = document.getElementById("tool-menu");
+const toolButton = document.getElementById("tool-button");
+const toolSelect = document.getElementById("tool-select");
+// Arrow keys also fire "change", so keyboard users confirm with Enter instead.
+let byKeyboard = false;
+
+function showTools(show) {
+  toolSelect.hidden = !show;
+  toolButton.setAttribute("aria-expanded", String(show));
+  if (show) {
+    toolSelect.selectedIndex = -1;
+    toolSelect.focus();
+  }
+}
+
+function runTool() {
+  const option = toolSelect.selectedOptions[0];
+  if (!option || option.disabled) return;
+  showTools(false);
+  option.dispatchEvent(new Event("run"));
+}
+
+toolButton.addEventListener("click", () => showTools(toolSelect.hidden));
+toolSelect.addEventListener("pointerdown", () => {
+  byKeyboard = false;
+});
+toolSelect.addEventListener("keydown", (event) => {
+  byKeyboard = true;
+  if (event.key === "Enter") {
+    event.preventDefault();
+    runTool();
+  }
+});
+toolSelect.addEventListener("change", () => {
+  if (!byKeyboard) runTool();
+});
+document.addEventListener("pointerdown", (event) => {
+  if (!toolMenu.contains(event.target)) showTools(false);
+});
+toolMenu.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  showTools(false);
+  toolButton.focus();
 });
 
 // Remember the scroll position of the file list (the <main> element scrolls, not the window),

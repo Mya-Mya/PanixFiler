@@ -9,7 +9,7 @@ window.addEventListener("beforeunload", (event) => {
 
 for (const [buttonId, inputId] of [["upload-files", "file-input"], ["upload-folder", "folder-input"]]) {
   const input = document.getElementById(inputId);
-  document.getElementById(buttonId).addEventListener("click", () => input.click());
+  document.getElementById(buttonId).addEventListener("run", () => input.click());
   input.addEventListener("change", async () => {
     const files = [...input.files].map((file) => ({ file, path: file.webkitRelativePath || file.name }));
     input.value = "";

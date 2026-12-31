@@ -5,18 +5,6 @@
   <script src="{{ url_for('static', filename='upload.js') }}" defer></script>
 {% endblock %}
 
-{% block tools %}
-  <button id="upload-files">⬆ファイル</button>
-  <button id="upload-folder">⬆フォルダ</button>
-  <button id="view-toggle" class="secondary">▦ グリッド</button>
-  <button id="move" data-needs="some" disabled>移動</button>
-  <button id="copy" data-needs="some" disabled>コピー</button>
-  <button id="rename" data-needs="one" disabled>名前変更</button>
-  <button id="delete" data-needs="some" disabled>削除</button>
-  <input type="file" id="file-input" multiple hidden>
-  <input type="file" id="folder-input" webkitdirectory hidden>
-{% endblock %}
-
 {% macro sort_link(key, label) -%}
   {%- set next = "desc" if sort == key and order == "asc" else "asc" -%}
   <a href="{{ url_for('views.listing', rel=rel, sort=key, order=next) }}">{{ label }}
@@ -79,6 +67,21 @@
       <li class="empty">このフォルダは空です。</li>
     {% endfor %}
   </ul>
+
+  <div id="tool-menu">
+    <select id="tool-select" size="7" aria-label="ツール" hidden>
+      <option id="upload-files" value="upload-files">⬆ファイル</option>
+      <option id="upload-folder" value="upload-folder">⬆フォルダ</option>
+      <option id="view-toggle" value="view-toggle">▦ グリッド</option>
+      <option id="move" value="move" data-needs="some" disabled>移動</option>
+      <option id="copy" value="copy" data-needs="some" disabled>コピー</option>
+      <option id="rename" value="rename" data-needs="one" disabled>名前変更</option>
+      <option id="delete" value="delete" data-needs="some" disabled>削除</option>
+    </select>
+    <button type="button" id="tool-button" aria-controls="tool-select" aria-expanded="false">🛠 ツール</button>
+    <input type="file" id="file-input" multiple hidden>
+    <input type="file" id="folder-input" webkitdirectory hidden>
+  </div>
 
   <dialog id="dest-dialog">
     <article>
