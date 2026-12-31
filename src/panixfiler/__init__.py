@@ -7,7 +7,6 @@ from rich.console import Console
 from waitress import serve
 
 from .app import create_app
-from .fsops import load_patterns
 
 print = Console(width=256).print
 
@@ -35,15 +34,12 @@ def main() -> None:
 
     if not args.root.is_dir():
         parser.error(f"Not a directory: {args.root}")
-    patterns = []
-    if args.confirm_list:
-        if not args.confirm_list.is_file():
-            parser.error(f"Not a file: {args.confirm_list}")
-        patterns = load_patterns(args.confirm_list)
+    if args.confirm_list and not args.confirm_list.is_file():
+        parser.error(f"Not a file: {args.confirm_list}")
 
     app = create_app(
         root=args.root,
-        confirm_patterns=patterns,
+        confirm_list=args.confirm_list,
         allowed_hosts=[args.host, *args.allowed_host],
     )
     print(

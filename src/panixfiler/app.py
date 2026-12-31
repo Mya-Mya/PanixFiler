@@ -50,7 +50,7 @@ def is_allowed_host(host_header: str, allowed: set[str]) -> bool:
 
 def create_app(
     root: Path,
-    confirm_patterns: list[str] | None = None,
+    confirm_list: Path | None = None,
     allowed_hosts: list[str] | None = None,
     cache_dir: Path | None = None,
 ) -> Flask:
@@ -59,7 +59,7 @@ def create_app(
     app.config.update(
         ROOT=root.resolve(),
         CACHE_DIR=cache_dir,
-        CONFIRM_PATTERNS=confirm_patterns or [],
+        CONFIRM_LIST=confirm_list and confirm_list.resolve(),
         CSRF_TOKEN=load_token(cache_dir),
     )
     allowed = {"localhost", socket.gethostname().lower()}

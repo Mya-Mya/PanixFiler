@@ -22,9 +22,9 @@ def root(tmp_path):
 
 @pytest.fixture
 def client(root, tmp_path):
-    app = create_app(
-        root, confirm_patterns=["A", "*.raw"], cache_dir=tmp_path / "cache"
-    )
+    confirm_list = tmp_path / "confirm.txt"
+    confirm_list.write_text("A\n*.raw\n", encoding="utf-8")
+    app = create_app(root, confirm_list=confirm_list, cache_dir=tmp_path / "cache")
     client = app.test_client()
     client.environ_base["HTTP_X_CSRF_TOKEN"] = app.config["CSRF_TOKEN"]
     return client

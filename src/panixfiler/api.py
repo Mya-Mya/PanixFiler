@@ -86,7 +86,7 @@ def save():
 def upload_check():
     data = body()
     dest = directory(field(data, "dir"))
-    patterns = current_app.config["CONFIRM_PATTERNS"]
+    patterns = fsops.read_confirm_patterns(current_app.config["CONFIRM_LIST"])
     conflicts, confirm = [], []
     for item in field(data, "files", list):
         if not isinstance(item, dict):

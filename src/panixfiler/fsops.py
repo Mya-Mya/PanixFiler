@@ -257,6 +257,19 @@ def load_patterns(path: Path) -> list[str]:
     return [s for s in (line.strip() for line in lines) if s and not s.startswith("#")]
 
 
+def read_confirm_patterns(path: Path | None) -> list[str]:
+    """Reload the confirm list so that edits apply without restarting the server.
+
+    A missing or unreadable file means no patterns.
+    """
+    if path is None:
+        return []
+    try:
+        return load_patterns(path)
+    except OSError:
+        return []
+
+
 def match_patterns(parts: list[str], patterns: list[str]) -> str | None:
     """Return the first path component that matches any pattern."""
     for part in parts:

@@ -25,7 +25,7 @@ uv run panixfiler /path/to/root --host 0.0.0.0 --port 8000 --confirm-list confir
 | `--host` | `127.0.0.1` | 待ち受けるアドレス |
 | `--port` | `8000` | 待ち受けるポート |
 | `--allowed-host NAME` | なし | 接続に使うホスト名を追加で許可する(複数指定可)。IPアドレス、`localhost`、サーバのホスト名は指定不要 |
-| `--confirm-list FILE` | なし | アップロード時に確認を出す名前の一覧 |
+| `--confirm-list FILE` | なし | アップロード時に確認を出す名前の一覧。アップロードの確認時に毎回読み直すので、サーバーを再起動せずに編集が反映されます |
 
 画面のスタイルに使う [Pico CSS](https://picocss.com/) は CDN から読み込むため、閲覧する端末にはインターネット接続が必要です。
 
