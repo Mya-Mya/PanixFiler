@@ -3,7 +3,10 @@
 // Each entry has a checkbox in the table and another in the grid; keep them in sync.
 const boxes = [...document.querySelectorAll("input.select")];
 const selectAll = document.getElementById("select-all");
-const selected = () => boxes.filter((box) => box.checked);
+// A checked entry appears twice (table and grid), so keep one box per path.
+const selected = () => [
+  ...new Map(boxes.filter((box) => box.checked).map((box) => [box.value, box])).values(),
+];
 
 function updateButtons() {
   const count = selected().length;
