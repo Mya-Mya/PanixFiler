@@ -20,6 +20,11 @@ header nav { display: flex; justify-content: space-between; align-items: center;
 
 #editor { width: 100%; height: 100%; margin: 0; resize: none; font-family: var(--pico-font-family-monospace); }
 .viewer { display: block; width: 100%; height: 100%; object-fit: contain; }
+.viewer-stage { position: relative; height: 100%; }
+.edge-nav { position: absolute; top: 0; bottom: 0; width: 5rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #fff; background: rgba(0, 0, 0, 0.45); text-decoration: none; transition: opacity 0.15s; }
+.edge-prev { left: 0; }
+.edge-next { right: 0; }
+.viewer-stage.controls-hidden .edge-nav { opacity: 0; pointer-events: none; }
 
 body[data-view="grid"] #entries, body[data-view="list"] #grid, body[data-view="list"] #grid-sort { display: none; }
 .sortbar { margin: 0.25rem 0; }

@@ -2,10 +2,12 @@
 {% block title %}{{ name }} - PanixFiler{% endblock %}
 {% block scripts %}<script src="{{ url_for('static', filename='viewer.js') }}" defer></script>{% endblock %}
 {% block tools %}
-  {% if prev_rel %}<a id="prev" href="{{ url_for('views.view', rel=prev_rel, sort=sort, order=order) }}">◀ 前</a>{% endif %}
-  {% if next_rel %}<a id="next" href="{{ url_for('views.view', rel=next_rel, sort=sort, order=order) }}">次 ▶</a>{% endif %}
   <a href="{{ url_for('views.raw', rel=rel, download=1) }}">ダウンロード</a>
 {% endblock %}
 {% block main %}
-  <img class="viewer" src="{{ url_for('views.raw', rel=rel) }}" alt="{{ name }}">
+  <div class="viewer-stage">
+    <img class="viewer" src="{{ url_for('views.raw', rel=rel) }}" alt="{{ name }}">
+    {% if prev_rel %}<a id="prev" class="edge-nav edge-prev" href="{{ url_for('views.view', rel=prev_rel, sort=sort, order=order) }}" aria-label="前の画像">◀</a>{% endif %}
+    {% if next_rel %}<a id="next" class="edge-nav edge-next" href="{{ url_for('views.view', rel=next_rel, sort=sort, order=order) }}" aria-label="次の画像">▶</a>{% endif %}
+  </div>
 {% endblock %}
