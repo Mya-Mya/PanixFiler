@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} - PanixFiler{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='editor.js') }}" defer></script>{% endblock %}
+{% block tools %}
+  <small id="status">{{ encoding }} / {{ newline|upper }}</small>
+  <a href="{{ url_for('views.raw', rel=rel, download=1) }}">ダウンロード</a>
+  <button id="save">保存</button>
+{% endblock %}
+{% block main %}
+  {# The parser drops the first newline after <textarea>, so one is added. #}
+  <textarea id="editor" spellcheck="false" data-path="{{ rel }}" data-encoding="{{ encoding }}" data-newline="{{ newline }}" data-mtime="{{ mtime }}">
+{{ text }}</textarea>
+{% endblock %}

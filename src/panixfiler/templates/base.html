@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <link rel="icon" href="data:,">
+  <title>{% block title %}PanixFiler{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='common.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="crumbs">
+        <a href="{{ url_for('views.listing', sort=sort, order=order) }}">🏠</a>
+        {% for label, path in crumbs %}
+          / <a href="{{ url_for('views.listing', rel=path, sort=sort, order=order) }}">{{ label }}</a>
+        {% endfor %}
+        {% if name %}/ <span>{{ name }}</span>{% endif %}
+      </span>
+      <span class="tools">{% block tools %}{% endblock %}</span>
+    </nav>
+  </header>
+  <main>{% block main %}{% endblock %}</main>
+</body>
+</html>

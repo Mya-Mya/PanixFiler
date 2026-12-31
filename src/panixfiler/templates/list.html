@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}/{{ rel }} - PanixFiler{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='list.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='upload.js') }}" defer></script>
+{% endblock %}
+
+{% block tools %}
+  <button id="upload-files">⬆ ファイル</button>
+  <button id="upload-folder">⬆ フォルダ</button>
+  <button id="move" data-needs="some" disabled>移動</button>
+  <button id="copy" data-needs="some" disabled>コピー</button>
+  <button id="rename" data-needs="one" disabled>名前変更</button>
+  <button id="delete" data-needs="some" disabled>削除</button>
+  <input type="file" id="file-input" multiple hidden>
+  <input type="file" id="folder-input" webkitdirectory hidden>
+{% endblock %}
+
+{% macro sort_link(key, label) -%}
+  {%- set next = "desc" if sort == key and order == "asc" else "asc" -%}
+  <a href="{{ url_for('views.listing', rel=rel, sort=key, order=next) }}">{{ label }}
+    {%- if sort == key %} {{ "▲" if order == "asc" else "▼" }}{% endif %}</a>
+{%- endmacro %}
+
+{% block main %}
+  <table id="entries" data-dir="{{ rel }}">
+    <thead>
+      <tr>
+        <th><input type="checkbox" id="select-all" aria-label="すべて選択"></th>
+        <th></th>
+        <th>{{ sort_link("name", "名前") }}</th>
+        <th class="size">サイズ</th>
+        <th class="date">{{ sort_link("mtime", "更新日時") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in entries %}
+        {% set path = child_of(rel, entry.name) %}
+        {% set endpoint = "views.listing" if entry.kind == "directory" else "views.view" %}
+        <tr>
+          <td><input type="checkbox" class="select" value="{{ path }}" data-name="{{ entry.name }}" aria-label="{{ entry.name }}"></td>
+          <td class="icon">
+            {% if entry.kind == "image" %}
+              <img src="{{ url_for('views.thumb', rel=path) }}" loading="lazy" width="48" height="48" alt="{{ entry.icon }}">
+            {% else %}
+              {{ entry.icon }}
+            {% endif %}
+          </td>
+          <td><a href="{{ url_for(endpoint, rel=path, sort=sort, order=order) }}">{{ entry.name }}</a></td>
+          <td class="size">{{ entry.size_text }}</td>
+          <td class="date">{{ entry.mtime_text }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">このフォルダは空です。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <dialog id="dest-dialog">
+    <article>
+      <h3 id="dest-title"></h3>
+      <ul id="dest-tree"></ul>
+      <p>移動先: <strong id="dest-path"></strong></p>
+      <footer>
+        <button id="dest-cancel" class="secondary">キャンセル</button>
+        <button id="dest-ok">ここにする</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="upload-dialog">
+    <article>
+      <h3>アップロード</h3>
+      <progress id="upload-progress" value="0" max="1"></progress>
+      <p id="upload-status"></p>
+      <ul id="upload-log"></ul>
+      <footer>
+        <button id="upload-cancel" class="secondary">中止</button>
+        <button id="upload-close" hidden>閉じる</button>
+      </footer>
+    </article>
+  </dialog>
+{% endblock %}

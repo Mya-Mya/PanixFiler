@@ -1,0 +1,27 @@
+@import url("https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css");
+
+:root { font-size: 100%; }
+body { display: flex; flex-direction: column; height: 100dvh; }
+body > header, body > main { max-width: none; width: 100%; margin: 0; padding: 0.25rem 0.75rem; }
+body > main { flex: 1; min-height: 0; overflow: auto; }
+
+header nav { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.crumbs { white-space: nowrap; overflow-x: auto; }
+.tools { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; overflow-x: auto; }
+.tools button { width: auto; margin: 0; padding: 0.3rem 0.7rem; }
+
+#entries th, #entries td { padding: 0.25rem 0.5rem; }
+#entries th:nth-child(3) { width: 100%; }
+#entries td.icon { width: 3.5rem; text-align: center; font-size: 1.6rem; }
+#entries td.icon img { object-fit: contain; }
+#entries .size, #entries .date { white-space: nowrap; }
+#entries .size { text-align: right; }
+@media (max-width: 40rem) { #entries .size, #entries .date { display: none; } }
+
+#editor { width: 100%; height: 100%; margin: 0; resize: none; font-family: var(--pico-font-family-monospace); }
+.viewer { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+#dest-tree, #dest-tree ul { padding-left: 1rem; }
+#dest-tree li { list-style: none; }
+#dest-tree button { width: auto; margin: 0; padding: 0.1rem 0.5rem; }
+#upload-log { max-height: 40vh; overflow: auto; overflow-wrap: anywhere; }

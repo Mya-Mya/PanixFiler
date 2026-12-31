@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} - PanixFiler{% endblock %}
+{% block tools %}
+  <a href="{{ url_for('views.raw', rel=rel, download=1) }}">ダウンロード</a>
+{% endblock %}
+{% block main %}
+  <video class="viewer" src="{{ url_for('views.raw', rel=rel) }}" controls></video>
+{% endblock %}

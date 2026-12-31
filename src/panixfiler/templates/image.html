@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} - PanixFiler{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='viewer.js') }}" defer></script>{% endblock %}
+{% block tools %}
+  {% if prev_rel %}<a id="prev" href="{{ url_for('views.view', rel=prev_rel, sort=sort, order=order) }}">◀ 前</a>{% endif %}
+  {% if next_rel %}<a id="next" href="{{ url_for('views.view', rel=next_rel, sort=sort, order=order) }}">次 ▶</a>{% endif %}
+  <a href="{{ url_for('views.raw', rel=rel, download=1) }}">ダウンロード</a>
+{% endblock %}
+{% block main %}
+  <img class="viewer" src="{{ url_for('views.raw', rel=rel) }}" alt="{{ name }}">
+{% endblock %}
