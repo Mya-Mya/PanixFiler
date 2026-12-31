@@ -12,6 +12,8 @@ print = Console(width=256).print
 
 # Waitress limits request bodies to 1 GiB by default, which is too small for videos.
 MAX_BODY_BYTES = 1 << 40
+# The default of 4 is soon used up by thumbnail creation and file transfers.
+THREADS = 16
 
 
 def main() -> None:
@@ -46,4 +48,10 @@ def main() -> None:
         f"[green]\\[Serving][/green] {args.root.resolve()} at http://{args.host}:{args.port}/",
         highlight=False,
     )
-    serve(app, host=args.host, port=args.port, max_request_body_size=MAX_BODY_BYTES)
+    serve(
+        app,
+        host=args.host,
+        port=args.port,
+        threads=THREADS,
+        max_request_body_size=MAX_BODY_BYTES,
+    )
