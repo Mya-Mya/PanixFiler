@@ -140,3 +140,16 @@ document.getElementById("delete").addEventListener("click", async () => {
     await ask(error.message, [["閉じる", true]]);
   }
 });
+
+// Remember the scroll position of the file list (the <main> element scrolls, not the window),
+// and restore it when coming back, e.g. after opening a file and pressing Back.
+const scrollKey = `panixfiler.scroll:${location.pathname}${location.search}`;
+const scroller = document.querySelector("main");
+const savedScroll = sessionStorage.getItem(scrollKey);
+if (savedScroll !== null) {
+  scroller.scrollTop = Number(savedScroll);
+  sessionStorage.removeItem(scrollKey);
+}
+addEventListener("pagehide", () => {
+  sessionStorage.setItem(scrollKey, String(scroller.scrollTop));
+});
