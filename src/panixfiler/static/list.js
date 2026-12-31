@@ -1,5 +1,6 @@
 "use strict";
 
+// Each entry has a checkbox in the table and another in the grid; keep them in sync.
 const boxes = [...document.querySelectorAll("input.select")];
 const selectAll = document.getElementById("select-all");
 const selected = () => boxes.filter((box) => box.checked);
@@ -11,12 +12,35 @@ function updateButtons() {
   }
 }
 
+function setChecked(value, checked) {
+  for (const box of boxes) {
+    if (box.value === value) box.checked = checked;
+  }
+}
+
 selectAll.addEventListener("change", () => {
   for (const box of boxes) box.checked = selectAll.checked;
   updateButtons();
 });
-for (const box of boxes) box.addEventListener("change", updateButtons);
+for (const box of boxes) {
+  box.addEventListener("change", () => {
+    setChecked(box.value, box.checked);
+    updateButtons();
+  });
+}
 updateButtons();
+
+const viewButton = document.getElementById("view-toggle");
+function applyView(view) {
+  document.body.dataset.view = view;
+  viewButton.textContent = view === "grid" ? "☰ 一覧" : "▦ グリッド";
+}
+applyView(localStorage.getItem("panixfiler.view") === "grid" ? "grid" : "list");
+viewButton.addEventListener("click", () => {
+  const view = document.body.dataset.view === "grid" ? "list" : "grid";
+  localStorage.setItem("panixfiler.view", view);
+  applyView(view);
+});
 
 async function showResults(results) {
   const failed = results.filter((r) => !r.ok);

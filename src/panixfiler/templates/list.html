@@ -6,8 +6,9 @@
 {% endblock %}
 
 {% block tools %}
-  <button id="upload-files">⬆ ファイル</button>
-  <button id="upload-folder">⬆ フォルダ</button>
+  <button id="upload-files">⬆ファイル</button>
+  <button id="upload-folder">⬆フォルダ</button>
+  <button id="view-toggle" class="secondary">▦ グリッド</button>
   <button id="move" data-needs="some" disabled>移動</button>
   <button id="copy" data-needs="some" disabled>コピー</button>
   <button id="rename" data-needs="one" disabled>名前変更</button>
@@ -55,6 +56,29 @@
       {% endfor %}
     </tbody>
   </table>
+
+  <p id="grid-sort" class="sortbar">並べ替え: {{ sort_link("name", "名前") }} / {{ sort_link("mtime", "更新日時") }}</p>
+  <ul id="grid" class="grid">
+    {% for entry in entries %}
+      {% set path = child_of(rel, entry.name) %}
+      {% set endpoint = "views.listing" if entry.kind == "directory" else "views.view" %}
+      <li class="card">
+        <input type="checkbox" class="select" value="{{ path }}" data-name="{{ entry.name }}" aria-label="{{ entry.name }}">
+        <a class="open" href="{{ url_for(endpoint, rel=path, sort=sort, order=order) }}">
+          <span class="preview">
+            {% if entry.kind == "image" %}
+              <img src="{{ url_for('views.thumb', rel=path) }}" loading="lazy" alt="{{ entry.icon }}">
+            {% else %}
+              {{ entry.icon }}
+            {% endif %}
+          </span>
+          <span class="name">{{ entry.name }}</span>
+        </a>
+      </li>
+    {% else %}
+      <li class="empty">このフォルダは空です。</li>
+    {% endfor %}
+  </ul>
 
   <dialog id="dest-dialog">
     <article>

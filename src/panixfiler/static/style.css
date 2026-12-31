@@ -21,6 +21,17 @@ header nav { display: flex; justify-content: space-between; align-items: center;
 #editor { width: 100%; height: 100%; margin: 0; resize: none; font-family: var(--pico-font-family-monospace); }
 .viewer { display: block; width: 100%; height: 100%; object-fit: contain; }
 
+body[data-view="grid"] #entries, body[data-view="list"] #grid, body[data-view="list"] #grid-sort { display: none; }
+.sortbar { margin: 0.25rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.grid .card { position: relative; min-width: 0; margin: 0; padding: 0.4rem; border: 1px solid var(--pico-muted-border-color); border-radius: var(--pico-border-radius); }
+.grid .card:has(input:checked) { border-color: var(--pico-primary); }
+.grid .card input.select { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 1; margin: 0; }
+.grid .card .open { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; color: inherit; text-decoration: none; }
+.grid .card .preview { display: flex; align-items: center; justify-content: center; width: 100%; height: 7rem; font-size: 3rem; overflow: hidden; }
+.grid .card .preview img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--pico-border-radius); }
+.grid .card .name { width: 100%; font-size: 0.9rem; text-align: center; overflow-wrap: anywhere; }
+.grid .empty { grid-column: 1 / -1; list-style: none; }
 #dest-tree, #dest-tree ul { padding-left: 1rem; }
 #dest-tree li { list-style: none; }
 #dest-tree button { width: auto; margin: 0; padding: 0.1rem 0.5rem; }
